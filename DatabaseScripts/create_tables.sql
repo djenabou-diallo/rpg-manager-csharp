@@ -1,0 +1,27 @@
+USE TP1_LSDA;
+GO
+
+CREATE TABLE Lieu (
+    Id INT PRIMARY KEY IDENTITY(1,1),
+    NomLieu NVARCHAR(100) NOT NULL,
+    Royaume NVARCHAR(50) NOT NULL,
+    Dangerosite INT NOT NULL
+);
+
+CREATE TABLE Personnage (
+    Id INT PRIMARY KEY IDENTITY(1,1),
+    Nom NVARCHAR(100) NOT NULL,
+    Race NVARCHAR(50) NOT NULL,
+    Faction NVARCHAR(50) NOT NULL
+);
+
+CREATE TABLE Mission (
+    Id INT PRIMARY KEY IDENTITY(1,1),
+    LieuId INT NOT NULL,
+    PersonnageId INT NOT NULL,
+    DateDebut DATETIME NOT NULL,
+    DateFin DATETIME NOT NULL,
+
+    FOREIGN KEY (LieuId) REFERENCES Lieu(Id),
+    FOREIGN KEY (PersonnageId) REFERENCES Personnage(Id)
+);
